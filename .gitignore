@@ -1,0 +1,45 @@
+# Android Studio and Gradle
+.idea/
+*.iml
+.gradle/
+.kotlin/
+local.properties
+
+# Android and native build outputs
+build/
+.externalNativeBuild/
+.cxx/
+/app/debug/
+/app/release/
+*.apk
+*.aab
+*.apks
+*.idsig
+
+# Signing keys and local secrets
+*.jks
+*.keystore
+*.p12
+*.pfx
+key.properties
+keystore.properties
+signing.properties
+.env
+.env.*
+!.env.example
+
+# Local tools
+.codex/
+.agents/
+.aws/
+
+# Logs and profiling
+captures/
+*.log
+*.hprof
+*.trace
+*.perfetto-trace
+
+# OS metadata
+.DS_Store
+Thumbs.db

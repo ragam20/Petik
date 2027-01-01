@@ -1,0 +1,2533 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": 1,
+  "stringOrder": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "presets": [
+    {
+      "id": "e-standard",
+      "name": "E Standard",
+      "category": "standard",
+      "aliases": [
+        "Standard",
+        "EADGBE",
+        "Standar"
+      ],
+      "description": {
+        "id": "Setelan awal. E pada senar 6 dan 1 berjarak dua oktaf.",
+        "en": "Default tuning. The two outer E strings are two octaves apart."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "E2",
+          "midi": 40,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 5,
+          "note": "A2",
+          "midi": 45,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 4,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "B3",
+          "midi": 59,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 1,
+          "note": "E4",
+          "midi": 64,
+          "deltaSemitones": 0
+        }
+      ]
+    },
+    {
+      "id": "eb-standard",
+      "name": "Eb Standard",
+      "category": "down",
+      "aliases": [
+        "Half Step Down",
+        "D# Standard"
+      ],
+      "description": {
+        "id": "Turunkan keenam senar 1 semitone dari E Standard. Nada terendah Eb2.",
+        "en": "All six strings sit 1 semitone below E Standard. The lowest note is Eb2."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "Eb2",
+          "midi": 39,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 5,
+          "note": "Ab2",
+          "midi": 44,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 4,
+          "note": "Db3",
+          "midi": 49,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 3,
+          "note": "Gb3",
+          "midi": 54,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 2,
+          "note": "Bb3",
+          "midi": 58,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 1,
+          "note": "Eb4",
+          "midi": 63,
+          "deltaSemitones": -1
+        }
+      ]
+    },
+    {
+      "id": "d-standard",
+      "name": "D Standard",
+      "category": "down",
+      "aliases": [
+        "Whole Step Down",
+        "Full Step Down"
+      ],
+      "description": {
+        "id": "Turunkan keenam senar 2 semitone dari E Standard. Nada terendah D2.",
+        "en": "All six strings sit 2 semitones below E Standard. The lowest note is D2."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "D2",
+          "midi": 38,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 5,
+          "note": "G2",
+          "midi": 43,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 4,
+          "note": "C3",
+          "midi": 48,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 3,
+          "note": "F3",
+          "midi": 53,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 2,
+          "note": "A3",
+          "midi": 57,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 1,
+          "note": "D4",
+          "midi": 62,
+          "deltaSemitones": -2
+        }
+      ]
+    },
+    {
+      "id": "cs-standard",
+      "name": "C# Standard",
+      "category": "down",
+      "aliases": [
+        "Db Standard",
+        "One and a Half Steps Down"
+      ],
+      "description": {
+        "id": "Turunkan keenam senar 3 semitone dari E Standard. Nada terendah C#2.",
+        "en": "All six strings sit 3 semitones below E Standard. The lowest note is C#2."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C#2",
+          "midi": 37,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 5,
+          "note": "F#2",
+          "midi": 42,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 4,
+          "note": "B2",
+          "midi": 47,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 3,
+          "note": "E3",
+          "midi": 52,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 2,
+          "note": "G#3",
+          "midi": 56,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 1,
+          "note": "C#4",
+          "midi": 61,
+          "deltaSemitones": -3
+        }
+      ]
+    },
+    {
+      "id": "c-standard",
+      "name": "C Standard",
+      "category": "down",
+      "aliases": [
+        "Two Steps Down"
+      ],
+      "description": {
+        "id": "Turunkan keenam senar 4 semitone dari E Standard. Nada terendah C2.",
+        "en": "All six strings sit 4 semitones below E Standard. The lowest note is C2."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C2",
+          "midi": 36,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 5,
+          "note": "F2",
+          "midi": 41,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 4,
+          "note": "Bb2",
+          "midi": 46,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 3,
+          "note": "Eb3",
+          "midi": 51,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 2,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 1,
+          "note": "C4",
+          "midi": 60,
+          "deltaSemitones": -4
+        }
+      ]
+    },
+    {
+      "id": "b-standard",
+      "name": "B Standard",
+      "category": "down",
+      "aliases": [
+        "B Baritone"
+      ],
+      "description": {
+        "id": "Turunkan keenam senar 5 semitone dari E Standard. Nada terendah B1.",
+        "en": "All six strings sit 5 semitones below E Standard. The lowest note is B1."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "B1",
+          "midi": 35,
+          "deltaSemitones": -5
+        },
+        {
+          "string": 5,
+          "note": "E2",
+          "midi": 40,
+          "deltaSemitones": -5
+        },
+        {
+          "string": 4,
+          "note": "A2",
+          "midi": 45,
+          "deltaSemitones": -5
+        },
+        {
+          "string": 3,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": -5
+        },
+        {
+          "string": 2,
+          "note": "F#3",
+          "midi": 54,
+          "deltaSemitones": -5
+        },
+        {
+          "string": 1,
+          "note": "B3",
+          "midi": 59,
+          "deltaSemitones": -5
+        }
+      ]
+    },
+    {
+      "id": "bb-standard",
+      "name": "Bb Standard",
+      "category": "down",
+      "aliases": [
+        "A# Standard"
+      ],
+      "description": {
+        "id": "Turunkan keenam senar 6 semitone dari E Standard. Nada terendah Bb1.",
+        "en": "All six strings sit 6 semitones below E Standard. The lowest note is Bb1."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "Bb1",
+          "midi": 34,
+          "deltaSemitones": -6
+        },
+        {
+          "string": 5,
+          "note": "Eb2",
+          "midi": 39,
+          "deltaSemitones": -6
+        },
+        {
+          "string": 4,
+          "note": "Ab2",
+          "midi": 44,
+          "deltaSemitones": -6
+        },
+        {
+          "string": 3,
+          "note": "Db3",
+          "midi": 49,
+          "deltaSemitones": -6
+        },
+        {
+          "string": 2,
+          "note": "F3",
+          "midi": 53,
+          "deltaSemitones": -6
+        },
+        {
+          "string": 1,
+          "note": "Bb3",
+          "midi": 58,
+          "deltaSemitones": -6
+        }
+      ]
+    },
+    {
+      "id": "a-standard",
+      "name": "A Standard",
+      "category": "down",
+      "aliases": [
+        "A Baritone"
+      ],
+      "description": {
+        "id": "Turunkan keenam senar 7 semitone dari E Standard. Nada terendah A1.",
+        "en": "All six strings sit 7 semitones below E Standard. The lowest note is A1."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "A1",
+          "midi": 33,
+          "deltaSemitones": -7
+        },
+        {
+          "string": 5,
+          "note": "D2",
+          "midi": 38,
+          "deltaSemitones": -7
+        },
+        {
+          "string": 4,
+          "note": "G2",
+          "midi": 43,
+          "deltaSemitones": -7
+        },
+        {
+          "string": 3,
+          "note": "C3",
+          "midi": 48,
+          "deltaSemitones": -7
+        },
+        {
+          "string": 2,
+          "note": "E3",
+          "midi": 52,
+          "deltaSemitones": -7
+        },
+        {
+          "string": 1,
+          "note": "A3",
+          "midi": 57,
+          "deltaSemitones": -7
+        }
+      ]
+    },
+    {
+      "id": "drop-d",
+      "name": "Drop D",
+      "category": "drop",
+      "aliases": [
+        "DADGBE"
+      ],
+      "description": {
+        "id": "Senar bass D2, diikuti A2. Hanya senar 6 berubah dari E Standard.",
+        "en": "Starts on D2, then A2. Only string 6 changes from E Standard."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "D2",
+          "midi": 38,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 5,
+          "note": "A2",
+          "midi": 45,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 4,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "B3",
+          "midi": 59,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 1,
+          "note": "E4",
+          "midi": 64,
+          "deltaSemitones": 0
+        }
+      ]
+    },
+    {
+      "id": "drop-cs",
+      "name": "Drop C#",
+      "category": "drop",
+      "aliases": [
+        "Drop Db"
+      ],
+      "description": {
+        "id": "Senar bass C#2, diikuti G#2. Seluruh pola Drop D turun 1 semitone.",
+        "en": "Starts on C#2, then G#2. Drop D shape transposed down by 1 semitone."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C#2",
+          "midi": 37,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 5,
+          "note": "G#2",
+          "midi": 44,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 4,
+          "note": "C#3",
+          "midi": 49,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 3,
+          "note": "F#3",
+          "midi": 54,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 2,
+          "note": "A#3",
+          "midi": 58,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 1,
+          "note": "D#4",
+          "midi": 63,
+          "deltaSemitones": -1
+        }
+      ]
+    },
+    {
+      "id": "drop-c",
+      "name": "Drop C",
+      "category": "drop",
+      "aliases": [
+        "CGCFAD"
+      ],
+      "description": {
+        "id": "Senar bass C2, diikuti G2. Seluruh pola Drop D turun 2 semitone.",
+        "en": "Starts on C2, then G2. Drop D shape transposed down by 2 semitones."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C2",
+          "midi": 36,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 5,
+          "note": "G2",
+          "midi": 43,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 4,
+          "note": "C3",
+          "midi": 48,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 3,
+          "note": "F3",
+          "midi": 53,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 2,
+          "note": "A3",
+          "midi": 57,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 1,
+          "note": "D4",
+          "midi": 62,
+          "deltaSemitones": -2
+        }
+      ]
+    },
+    {
+      "id": "drop-b",
+      "name": "Drop B",
+      "category": "drop",
+      "aliases": [
+        "BF#BEG#C#"
+      ],
+      "description": {
+        "id": "Senar bass B1, diikuti F#2. Seluruh pola Drop D turun 3 semitone.",
+        "en": "Starts on B1, then F#2. Drop D shape transposed down by 3 semitones."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "B1",
+          "midi": 35,
+          "deltaSemitones": -5
+        },
+        {
+          "string": 5,
+          "note": "F#2",
+          "midi": 42,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 4,
+          "note": "B2",
+          "midi": 47,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 3,
+          "note": "E3",
+          "midi": 52,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 2,
+          "note": "G#3",
+          "midi": 56,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 1,
+          "note": "C#4",
+          "midi": 61,
+          "deltaSemitones": -3
+        }
+      ]
+    },
+    {
+      "id": "drop-bb",
+      "name": "Drop Bb",
+      "category": "drop",
+      "aliases": [
+        "Drop A#"
+      ],
+      "description": {
+        "id": "Senar bass Bb1, diikuti F2. Seluruh pola Drop D turun 4 semitone.",
+        "en": "Starts on Bb1, then F2. Drop D shape transposed down by 4 semitones."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "Bb1",
+          "midi": 34,
+          "deltaSemitones": -6
+        },
+        {
+          "string": 5,
+          "note": "F2",
+          "midi": 41,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 4,
+          "note": "Bb2",
+          "midi": 46,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 3,
+          "note": "Eb3",
+          "midi": 51,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 2,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 1,
+          "note": "C4",
+          "midi": 60,
+          "deltaSemitones": -4
+        }
+      ]
+    },
+    {
+      "id": "drop-a",
+      "name": "Drop A",
+      "category": "drop",
+      "aliases": [
+        "AEADF#B"
+      ],
+      "description": {
+        "id": "Senar bass A1, diikuti E2. Seluruh pola Drop D turun 5 semitone.",
+        "en": "Starts on A1, then E2. Drop D shape transposed down by 5 semitones."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "A1",
+          "midi": 33,
+          "deltaSemitones": -7
+        },
+        {
+          "string": 5,
+          "note": "E2",
+          "midi": 40,
+          "deltaSemitones": -5
+        },
+        {
+          "string": 4,
+          "note": "A2",
+          "midi": 45,
+          "deltaSemitones": -5
+        },
+        {
+          "string": 3,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": -5
+        },
+        {
+          "string": 2,
+          "note": "F#3",
+          "midi": 54,
+          "deltaSemitones": -5
+        },
+        {
+          "string": 1,
+          "note": "B3",
+          "midi": 59,
+          "deltaSemitones": -5
+        }
+      ]
+    },
+    {
+      "id": "drop-ab",
+      "name": "Drop Ab",
+      "category": "drop",
+      "aliases": [
+        "Drop G#"
+      ],
+      "description": {
+        "id": "Senar bass Ab1, diikuti Eb2. Seluruh pola Drop D turun 6 semitone.",
+        "en": "Starts on Ab1, then Eb2. Drop D shape transposed down by 6 semitones."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "Ab1",
+          "midi": 32,
+          "deltaSemitones": -8
+        },
+        {
+          "string": 5,
+          "note": "Eb2",
+          "midi": 39,
+          "deltaSemitones": -6
+        },
+        {
+          "string": 4,
+          "note": "Ab2",
+          "midi": 44,
+          "deltaSemitones": -6
+        },
+        {
+          "string": 3,
+          "note": "Db3",
+          "midi": 49,
+          "deltaSemitones": -6
+        },
+        {
+          "string": 2,
+          "note": "F3",
+          "midi": 53,
+          "deltaSemitones": -6
+        },
+        {
+          "string": 1,
+          "note": "Bb3",
+          "midi": 58,
+          "deltaSemitones": -6
+        }
+      ]
+    },
+    {
+      "id": "drop-g",
+      "name": "Drop G",
+      "category": "drop",
+      "aliases": [
+        "GDGCEA"
+      ],
+      "description": {
+        "id": "Senar bass G1, diikuti D2. Seluruh pola Drop D turun 7 semitone.",
+        "en": "Starts on G1, then D2. Drop D shape transposed down by 7 semitones."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "G1",
+          "midi": 31,
+          "deltaSemitones": -9
+        },
+        {
+          "string": 5,
+          "note": "D2",
+          "midi": 38,
+          "deltaSemitones": -7
+        },
+        {
+          "string": 4,
+          "note": "G2",
+          "midi": 43,
+          "deltaSemitones": -7
+        },
+        {
+          "string": 3,
+          "note": "C3",
+          "midi": 48,
+          "deltaSemitones": -7
+        },
+        {
+          "string": 2,
+          "note": "E3",
+          "midi": 52,
+          "deltaSemitones": -7
+        },
+        {
+          "string": 1,
+          "note": "A3",
+          "midi": 57,
+          "deltaSemitones": -7
+        }
+      ]
+    },
+    {
+      "id": "double-drop-d",
+      "name": "Double Drop D",
+      "category": "double-drop",
+      "aliases": [
+        "DADGBD"
+      ],
+      "description": {
+        "id": "Dari Drop D, turunkan senar 1 ke D4. Senar 6 tetap D2.",
+        "en": "From Drop D, lower string 1 to D4 and keep string 6 at D2."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "D2",
+          "midi": 38,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 5,
+          "note": "A2",
+          "midi": 45,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 4,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "B3",
+          "midi": 59,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 1,
+          "note": "D4",
+          "midi": 62,
+          "deltaSemitones": -2
+        }
+      ]
+    },
+    {
+      "id": "double-drop-cs",
+      "name": "Double Drop C#",
+      "category": "double-drop",
+      "aliases": [
+        "Double Drop Db"
+      ],
+      "description": {
+        "id": "Dari Drop C#, turunkan senar 1 ke C#4. Senar 6 tetap C#2.",
+        "en": "From Drop C#, lower string 1 to C#4 and keep string 6 at C#2."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C#2",
+          "midi": 37,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 5,
+          "note": "G#2",
+          "midi": 44,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 4,
+          "note": "C#3",
+          "midi": 49,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 3,
+          "note": "F#3",
+          "midi": 54,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 2,
+          "note": "A#3",
+          "midi": 58,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 1,
+          "note": "C#4",
+          "midi": 61,
+          "deltaSemitones": -3
+        }
+      ]
+    },
+    {
+      "id": "double-drop-c",
+      "name": "Double Drop C",
+      "category": "double-drop",
+      "aliases": [
+        "CGCFAC"
+      ],
+      "description": {
+        "id": "Dari Drop C, turunkan senar 1 ke C4. Senar 6 tetap C2.",
+        "en": "From Drop C, lower string 1 to C4 and keep string 6 at C2."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C2",
+          "midi": 36,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 5,
+          "note": "G2",
+          "midi": 43,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 4,
+          "note": "C3",
+          "midi": 48,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 3,
+          "note": "F3",
+          "midi": 53,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 2,
+          "note": "A3",
+          "midi": 57,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 1,
+          "note": "C4",
+          "midi": 60,
+          "deltaSemitones": -4
+        }
+      ]
+    },
+    {
+      "id": "double-drop-b",
+      "name": "Double Drop B",
+      "category": "double-drop",
+      "aliases": [
+        "BF#BEG#B"
+      ],
+      "description": {
+        "id": "Dari Drop B, turunkan senar 1 ke B3. Senar 6 tetap B1.",
+        "en": "From Drop B, lower string 1 to B3 and keep string 6 at B1."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "B1",
+          "midi": 35,
+          "deltaSemitones": -5
+        },
+        {
+          "string": 5,
+          "note": "F#2",
+          "midi": 42,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 4,
+          "note": "B2",
+          "midi": 47,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 3,
+          "note": "E3",
+          "midi": 52,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 2,
+          "note": "G#3",
+          "midi": 56,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 1,
+          "note": "B3",
+          "midi": 59,
+          "deltaSemitones": -5
+        }
+      ]
+    },
+    {
+      "id": "open-a",
+      "name": "Open A",
+      "category": "open-major",
+      "aliases": [
+        "Spanish A"
+      ],
+      "description": {
+        "id": "E pada kedua sisi mengapit susunan A mayor. Senar 4, 3, dan 2 naik.",
+        "en": "The outer E strings frame A major. Strings 4, 3 and 2 move up."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "E2",
+          "midi": 40,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 5,
+          "note": "A2",
+          "midi": 45,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 4,
+          "note": "E3",
+          "midi": 52,
+          "deltaSemitones": 2
+        },
+        {
+          "string": 3,
+          "note": "A3",
+          "midi": 57,
+          "deltaSemitones": 2
+        },
+        {
+          "string": 2,
+          "note": "C#4",
+          "midi": 61,
+          "deltaSemitones": 2
+        },
+        {
+          "string": 1,
+          "note": "E4",
+          "midi": 64,
+          "deltaSemitones": 0
+        }
+      ]
+    },
+    {
+      "id": "open-a-low",
+      "name": "Open A (C#3)",
+      "category": "open-major",
+      "aliases": [
+        "Open A Low"
+      ],
+      "description": {
+        "id": "Varian A mayor dengan C# pada senar 4. Kedua E tetap seperti semula.",
+        "en": "A major with C# on string 4. Both E strings keep their standard pitch."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "E2",
+          "midi": 40,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 5,
+          "note": "A2",
+          "midi": 45,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 4,
+          "note": "C#3",
+          "midi": 49,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 3,
+          "note": "E3",
+          "midi": 52,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 2,
+          "note": "A3",
+          "midi": 57,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 1,
+          "note": "E4",
+          "midi": 64,
+          "deltaSemitones": 0
+        }
+      ]
+    },
+    {
+      "id": "open-b",
+      "name": "Open B",
+      "category": "open-major",
+      "aliases": [
+        "BF#BF#BD#"
+      ],
+      "description": {
+        "id": "B muncul pada tiga oktaf. Senar pertama mengisi terts mayor.",
+        "en": "B spans three octaves. String 1 provides the major third."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "B1",
+          "midi": 35,
+          "deltaSemitones": -5
+        },
+        {
+          "string": 5,
+          "note": "F#2",
+          "midi": 42,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 4,
+          "note": "B2",
+          "midi": 47,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 3,
+          "note": "F#3",
+          "midi": 54,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 2,
+          "note": "B3",
+          "midi": 59,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 1,
+          "note": "D#4",
+          "midi": 63,
+          "deltaSemitones": -1
+        }
+      ]
+    },
+    {
+      "id": "open-c",
+      "name": "Open C",
+      "category": "open-major",
+      "aliases": [
+        "CGCGCE"
+      ],
+      "description": {
+        "id": "C tersebar pada tiga oktaf. Perhatikan senar 2 naik satu semitone.",
+        "en": "Three C notes span two octaves. String 2 moves up one semitone."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C2",
+          "midi": 36,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 5,
+          "note": "G2",
+          "midi": 43,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 4,
+          "note": "C3",
+          "midi": 48,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "C4",
+          "midi": 60,
+          "deltaSemitones": 1
+        },
+        {
+          "string": 1,
+          "note": "E4",
+          "midi": 64,
+          "deltaSemitones": 0
+        }
+      ]
+    },
+    {
+      "id": "open-d",
+      "name": "Open D",
+      "category": "open-major",
+      "aliases": [
+        "Vestapol",
+        "DADF#AD"
+      ],
+      "description": {
+        "id": "F#3 pada senar 3 membedakan Open D dari DADGAD.",
+        "en": "F#3 on string 3 sets this tuning apart from DADGAD."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "D2",
+          "midi": 38,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 5,
+          "note": "A2",
+          "midi": 45,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 4,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 3,
+          "note": "F#3",
+          "midi": 54,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 2,
+          "note": "A3",
+          "midi": 57,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 1,
+          "note": "D4",
+          "midi": 62,
+          "deltaSemitones": -2
+        }
+      ]
+    },
+    {
+      "id": "open-e",
+      "name": "Open E",
+      "category": "open-major",
+      "aliases": [
+        "EBEG#BE"
+      ],
+      "description": {
+        "id": "Bentuk Open D naik dua semitone. Cek tegangan senar 5, 4, dan 3.",
+        "en": "Open D pattern two semitones higher. Check tension on strings 5, 4 and 3."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "E2",
+          "midi": 40,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 5,
+          "note": "B2",
+          "midi": 47,
+          "deltaSemitones": 2
+        },
+        {
+          "string": 4,
+          "note": "E3",
+          "midi": 52,
+          "deltaSemitones": 2
+        },
+        {
+          "string": 3,
+          "note": "G#3",
+          "midi": 56,
+          "deltaSemitones": 1
+        },
+        {
+          "string": 2,
+          "note": "B3",
+          "midi": 59,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 1,
+          "note": "E4",
+          "midi": 64,
+          "deltaSemitones": 0
+        }
+      ]
+    },
+    {
+      "id": "open-f-low",
+      "name": "Open F (C4)",
+      "category": "open-major",
+      "aliases": [
+        "Low Taro"
+      ],
+      "description": {
+        "id": "Varian F mayor dengan C di kedua ujung. Semua senar lebih rendah dari standar.",
+        "en": "F major with C on both ends. All strings sit below standard."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C2",
+          "midi": 36,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 5,
+          "note": "F2",
+          "midi": 41,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 4,
+          "note": "C3",
+          "midi": 48,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 3,
+          "note": "F3",
+          "midi": 53,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 2,
+          "note": "A3",
+          "midi": 57,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 1,
+          "note": "C4",
+          "midi": 60,
+          "deltaSemitones": -4
+        }
+      ]
+    },
+    {
+      "id": "open-f",
+      "name": "Open F (F4)",
+      "category": "open-major",
+      "aliases": [
+        "CFCFAF"
+      ],
+      "description": {
+        "id": "F pada senar 5, 3, dan 1. Senar 1 naik satu semitone dari E4.",
+        "en": "F on strings 5, 3 and 1. The top string is one semitone above E4."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C2",
+          "midi": 36,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 5,
+          "note": "F2",
+          "midi": 41,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 4,
+          "note": "C3",
+          "midi": 48,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 3,
+          "note": "F3",
+          "midi": 53,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 2,
+          "note": "A3",
+          "midi": 57,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 1,
+          "note": "F4",
+          "midi": 65,
+          "deltaSemitones": 1
+        }
+      ]
+    },
+    {
+      "id": "open-g",
+      "name": "Open G",
+      "category": "open-major",
+      "aliases": [
+        "Taro Patch",
+        "DGDGBD"
+      ],
+      "description": {
+        "id": "Turunkan senar 6, 5, dan 1 dua semitone. Tiga senar di tengah tetap.",
+        "en": "Lower strings 6, 5 and 1 by two semitones. Keep strings 4, 3 and 2 unchanged."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "D2",
+          "midi": 38,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 5,
+          "note": "G2",
+          "midi": 43,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 4,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "B3",
+          "midi": 59,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 1,
+          "note": "D4",
+          "midi": 62,
+          "deltaSemitones": -2
+        }
+      ]
+    },
+    {
+      "id": "open-c-minor",
+      "name": "Open C Minor",
+      "category": "open-minor",
+      "aliases": [
+        "Open Cm"
+      ],
+      "description": {
+        "id": "Turunkan E4 dari Open C ke Eb4 pada senar pertama.",
+        "en": "Lower the top E4 of Open C to Eb4."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C2",
+          "midi": 36,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 5,
+          "note": "G2",
+          "midi": 43,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 4,
+          "note": "C3",
+          "midi": 48,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "C4",
+          "midi": 60,
+          "deltaSemitones": 1
+        },
+        {
+          "string": 1,
+          "note": "Eb4",
+          "midi": 63,
+          "deltaSemitones": -1
+        }
+      ]
+    },
+    {
+      "id": "open-d-minor",
+      "name": "Open D Minor",
+      "category": "open-minor",
+      "aliases": [
+        "Open Dm",
+        "Bentonia"
+      ],
+      "description": {
+        "id": "F3 menggantikan F#3 pada senar 3 Open D.",
+        "en": "F3 replaces F#3 on string 3 of Open D."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "D2",
+          "midi": 38,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 5,
+          "note": "A2",
+          "midi": 45,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 4,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 3,
+          "note": "F3",
+          "midi": 53,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 2,
+          "note": "A3",
+          "midi": 57,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 1,
+          "note": "D4",
+          "midi": 62,
+          "deltaSemitones": -2
+        }
+      ]
+    },
+    {
+      "id": "open-e-minor",
+      "name": "Open E Minor",
+      "category": "open-minor",
+      "aliases": [
+        "Open Em",
+        "Cross Note E"
+      ],
+      "description": {
+        "id": "Pertahankan G3. Senar 5 dan 4 naik dua semitone dari standar.",
+        "en": "Keep G3. Strings 5 and 4 rise two semitones from standard."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "E2",
+          "midi": 40,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 5,
+          "note": "B2",
+          "midi": 47,
+          "deltaSemitones": 2
+        },
+        {
+          "string": 4,
+          "note": "E3",
+          "midi": 52,
+          "deltaSemitones": 2
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "B3",
+          "midi": 59,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 1,
+          "note": "E4",
+          "midi": 64,
+          "deltaSemitones": 0
+        }
+      ]
+    },
+    {
+      "id": "open-f-minor",
+      "name": "Open F Minor",
+      "category": "open-minor",
+      "aliases": [
+        "Open Fm"
+      ],
+      "description": {
+        "id": "Dari Open F rendah, ubah A3 menjadi Ab3.",
+        "en": "Start with low Open F and change A3 to Ab3."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C2",
+          "midi": 36,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 5,
+          "note": "F2",
+          "midi": 41,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 4,
+          "note": "C3",
+          "midi": 48,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 3,
+          "note": "F3",
+          "midi": 53,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 2,
+          "note": "Ab3",
+          "midi": 56,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 1,
+          "note": "C4",
+          "midi": 60,
+          "deltaSemitones": -4
+        }
+      ]
+    },
+    {
+      "id": "open-g-minor",
+      "name": "Open G Minor",
+      "category": "open-minor",
+      "aliases": [
+        "Open Gm"
+      ],
+      "description": {
+        "id": "Dari Open G, turunkan senar 2 satu semitone ke Bb3.",
+        "en": "Start with Open G and lower string 2 a semitone to Bb3."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "D2",
+          "midi": 38,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 5,
+          "note": "G2",
+          "midi": 43,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 4,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "Bb3",
+          "midi": 58,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 1,
+          "note": "D4",
+          "midi": 62,
+          "deltaSemitones": -2
+        }
+      ]
+    },
+    {
+      "id": "dadgad",
+      "name": "DADGAD",
+      "category": "modal",
+      "aliases": [
+        "Open Dsus4",
+        "D Modal",
+        "Celtic"
+      ],
+      "description": {
+        "id": "Senar 6, 2, dan 1 masing-masing turun dua semitone.",
+        "en": "Lower strings 6, 2 and 1 by two semitones each."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "D2",
+          "midi": 38,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 5,
+          "note": "A2",
+          "midi": 45,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 4,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "A3",
+          "midi": 57,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 1,
+          "note": "D4",
+          "midi": 62,
+          "deltaSemitones": -2
+        }
+      ]
+    },
+    {
+      "id": "sawmill",
+      "name": "Sawmill",
+      "category": "modal",
+      "aliases": [
+        "Open Gsus4",
+        "DGDGCD"
+      ],
+      "description": {
+        "id": "Senar 2 berada di C4, satu semitone di atas Open G.",
+        "en": "String 2 sits at C4, one semitone above Open G."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "D2",
+          "midi": 38,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 5,
+          "note": "G2",
+          "midi": 43,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 4,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "C4",
+          "midi": 60,
+          "deltaSemitones": 1
+        },
+        {
+          "string": 1,
+          "note": "D4",
+          "midi": 62,
+          "deltaSemitones": -2
+        }
+      ]
+    },
+    {
+      "id": "open-csus4",
+      "name": "Open Csus4",
+      "category": "modal",
+      "aliases": [
+        "Wide Modal",
+        "CGCGCF"
+      ],
+      "description": {
+        "id": "Dari Open C, naikkan E4 ke F4. Lima nada lain tetap.",
+        "en": "Raise E4 to F4 from Open C. Keep the other five pitches."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C2",
+          "midi": 36,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 5,
+          "note": "G2",
+          "midi": 43,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 4,
+          "note": "C3",
+          "midi": 48,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "C4",
+          "midi": 60,
+          "deltaSemitones": 1
+        },
+        {
+          "string": 1,
+          "note": "F4",
+          "midi": 65,
+          "deltaSemitones": 1
+        }
+      ]
+    },
+    {
+      "id": "orkney",
+      "name": "Orkney",
+      "category": "modal",
+      "aliases": [
+        "CGDGCD"
+      ],
+      "description": {
+        "id": "Dari Sawmill, turunkan senar bass D2 ke C2.",
+        "en": "From Sawmill, lower the bass D2 to C2."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C2",
+          "midi": 36,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 5,
+          "note": "G2",
+          "midi": 43,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 4,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "C4",
+          "midi": 60,
+          "deltaSemitones": 1
+        },
+        {
+          "string": 1,
+          "note": "D4",
+          "midi": 62,
+          "deltaSemitones": -2
+        }
+      ]
+    },
+    {
+      "id": "c6-modal",
+      "name": "C6 Modal",
+      "category": "modal",
+      "aliases": [
+        "CACGCE"
+      ],
+      "description": {
+        "id": "Pertahankan senar A2, G3, dan E4. Tiga senar lain menjadi C.",
+        "en": "Keep A2, G3 and E4. The other three strings become C."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C2",
+          "midi": 36,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 5,
+          "note": "A2",
+          "midi": 45,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 4,
+          "note": "C3",
+          "midi": 48,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "C4",
+          "midi": 60,
+          "deltaSemitones": 1
+        },
+        {
+          "string": 1,
+          "note": "E4",
+          "midi": 64,
+          "deltaSemitones": 0
+        }
+      ]
+    },
+    {
+      "id": "all-fourths",
+      "name": "All Fourths",
+      "category": "regular",
+      "aliases": [
+        "P4",
+        "EADGCF"
+      ],
+      "description": {
+        "id": "Jarak tetap lima semitone. Hanya dua senar tertipis berubah.",
+        "en": "Five semitones per pair. Only the two thinnest strings change."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "E2",
+          "midi": 40,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 5,
+          "note": "A2",
+          "midi": 45,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 4,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "C4",
+          "midi": 60,
+          "deltaSemitones": 1
+        },
+        {
+          "string": 1,
+          "note": "F4",
+          "midi": 65,
+          "deltaSemitones": 1
+        }
+      ]
+    },
+    {
+      "id": "major-thirds",
+      "name": "Major Thirds (E2)",
+      "category": "regular",
+      "aliases": [
+        "M3",
+        "All Major Thirds"
+      ],
+      "description": {
+        "id": "Jarak empat semitone. Pola nama nada berulang setiap tiga senar.",
+        "en": "Four semitones per pair. Note names repeat after three strings."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "E2",
+          "midi": 40,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 5,
+          "note": "G#2",
+          "midi": 44,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 4,
+          "note": "C3",
+          "midi": 48,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 3,
+          "note": "E3",
+          "midi": 52,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 2,
+          "note": "G#3",
+          "midi": 56,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 1,
+          "note": "C4",
+          "midi": 60,
+          "deltaSemitones": -4
+        }
+      ]
+    },
+    {
+      "id": "minor-thirds",
+      "name": "Minor Thirds (G2)",
+      "category": "regular",
+      "aliases": [
+        "All Minor Thirds"
+      ],
+      "description": {
+        "id": "Jarak tiga semitone. Gunakan set senar yang sesuai dengan rentang sempit ini.",
+        "en": "Three semitones per pair. Choose a string set for this narrow span."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "G2",
+          "midi": 43,
+          "deltaSemitones": 3
+        },
+        {
+          "string": 5,
+          "note": "Bb2",
+          "midi": 46,
+          "deltaSemitones": 1
+        },
+        {
+          "string": 4,
+          "note": "Db3",
+          "midi": 49,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 3,
+          "note": "E3",
+          "midi": 52,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 2,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 1,
+          "note": "Bb3",
+          "midi": 58,
+          "deltaSemitones": -6
+        }
+      ]
+    },
+    {
+      "id": "all-tritones",
+      "name": "All Tritones",
+      "category": "regular",
+      "aliases": [
+        "Symmetric",
+        "Tritone"
+      ],
+      "description": {
+        "id": "C dan Gb bergantian dalam jarak enam semitone.",
+        "en": "Alternating C and Gb notes lie six semitones apart."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C2",
+          "midi": 36,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 5,
+          "note": "Gb2",
+          "midi": 42,
+          "deltaSemitones": -3
+        },
+        {
+          "string": 4,
+          "note": "C3",
+          "midi": 48,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 3,
+          "note": "Gb3",
+          "midi": 54,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 2,
+          "note": "C4",
+          "midi": 60,
+          "deltaSemitones": 1
+        },
+        {
+          "string": 1,
+          "note": "Gb4",
+          "midi": 66,
+          "deltaSemitones": 2
+        }
+      ]
+    },
+    {
+      "id": "low-c",
+      "name": "Low C (CADGBE)",
+      "category": "alternative",
+      "aliases": [
+        "CADGBE",
+        "Drop C single string"
+      ],
+      "description": {
+        "id": "Hanya senar 6 turun ke C2. Senar 5 tetap A2.",
+        "en": "Only string 6 drops to C2. String 5 stays on A2."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C2",
+          "midi": 36,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 5,
+          "note": "A2",
+          "midi": 45,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 4,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "B3",
+          "midi": 59,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 1,
+          "note": "E4",
+          "midi": 64,
+          "deltaSemitones": 0
+        }
+      ]
+    },
+    {
+      "id": "drop-dg",
+      "name": "Drop DG",
+      "category": "alternative",
+      "aliases": [
+        "DGDGBE"
+      ],
+      "description": {
+        "id": "Turunkan kedua senar bass dua semitone, pertahankan empat senar lain.",
+        "en": "Lower both bass strings two semitones and keep the other four unchanged."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "D2",
+          "midi": 38,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 5,
+          "note": "G2",
+          "midi": 43,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 4,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "B3",
+          "midi": 59,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 1,
+          "note": "E4",
+          "midi": 64,
+          "deltaSemitones": 0
+        }
+      ]
+    },
+    {
+      "id": "eadgad",
+      "name": "EADGAD",
+      "category": "alternative",
+      "aliases": [
+        "Ead-Gad"
+      ],
+      "description": {
+        "id": "Pola DADGAD dengan E2 standar pada senar 6.",
+        "en": "DADGAD pattern with standard E2 on string 6."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "E2",
+          "midi": 40,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 5,
+          "note": "A2",
+          "midi": 45,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 4,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "A3",
+          "midi": 57,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 1,
+          "note": "D4",
+          "midi": 62,
+          "deltaSemitones": -2
+        }
+      ]
+    },
+    {
+      "id": "open-dadd9",
+      "name": "Open Dadd9",
+      "category": "alternative",
+      "aliases": [
+        "DADF#AE"
+      ],
+      "description": {
+        "id": "Biarkan E4 berbunyi di atas pola lima senar bawah Open D.",
+        "en": "Keep E4 over the five lower strings of Open D."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "D2",
+          "midi": 38,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 5,
+          "note": "A2",
+          "midi": 45,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 4,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 3,
+          "note": "F#3",
+          "midi": 54,
+          "deltaSemitones": -1
+        },
+        {
+          "string": 2,
+          "note": "A3",
+          "midi": 57,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 1,
+          "note": "E4",
+          "midi": 64,
+          "deltaSemitones": 0
+        }
+      ]
+    },
+    {
+      "id": "math-rock-f",
+      "name": "Math Rock F",
+      "category": "experimental",
+      "aliases": [
+        "FACGCE"
+      ],
+      "description": {
+        "id": "A2, G3, dan E4 tetap. C3 dan C4 mengapit G3.",
+        "en": "Keep A2, G3 and E4. C3 and C4 surround G3."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "F2",
+          "midi": 41,
+          "deltaSemitones": 1
+        },
+        {
+          "string": 5,
+          "note": "A2",
+          "midi": 45,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 4,
+          "note": "C3",
+          "midi": 48,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "C4",
+          "midi": 60,
+          "deltaSemitones": 1
+        },
+        {
+          "string": 1,
+          "note": "E4",
+          "midi": 64,
+          "deltaSemitones": 0
+        }
+      ]
+    },
+    {
+      "id": "attas-c",
+      "name": "Atta’s C",
+      "category": "experimental",
+      "aliases": [
+        "Attas C",
+        "CGEGCE"
+      ],
+      "description": {
+        "id": "Pasangan E3 dan E4 pada senar 4 dan 1 membedakannya dari Open C.",
+        "en": "The E3 and E4 pair on strings 4 and 1 distinguishes this tuning from Open C."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C2",
+          "midi": 36,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 5,
+          "note": "G2",
+          "midi": 43,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 4,
+          "note": "E3",
+          "midi": 52,
+          "deltaSemitones": 2
+        },
+        {
+          "string": 3,
+          "note": "G3",
+          "midi": 55,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 2,
+          "note": "C4",
+          "midi": 60,
+          "deltaSemitones": 1
+        },
+        {
+          "string": 1,
+          "note": "E4",
+          "midi": 64,
+          "deltaSemitones": 0
+        }
+      ]
+    },
+    {
+      "id": "new-standard",
+      "name": "New Standard",
+      "category": "experimental",
+      "aliases": [
+        "NST",
+        "CGDAEG"
+      ],
+      "description": {
+        "id": "Empat interval kuint diikuti terts minor. Perlu set senar khusus. Jangan naikkan senar standar secara langsung.",
+        "en": "Four fifths followed by a minor third. Requires a dedicated string set. Do not simply tighten standard strings."
+      },
+      "strings": [
+        {
+          "string": 6,
+          "note": "C2",
+          "midi": 36,
+          "deltaSemitones": -4
+        },
+        {
+          "string": 5,
+          "note": "G2",
+          "midi": 43,
+          "deltaSemitones": -2
+        },
+        {
+          "string": 4,
+          "note": "D3",
+          "midi": 50,
+          "deltaSemitones": 0
+        },
+        {
+          "string": 3,
+          "note": "A3",
+          "midi": 57,
+          "deltaSemitones": 2
+        },
+        {
+          "string": 2,
+          "note": "E4",
+          "midi": 64,
+          "deltaSemitones": 5
+        },
+        {
+          "string": 1,
+          "note": "G4",
+          "midi": 67,
+          "deltaSemitones": 3
+        }
+      ]
+    }
+  ]
+}
