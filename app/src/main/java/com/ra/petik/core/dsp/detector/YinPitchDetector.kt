@@ -11,6 +11,8 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 private const val RECOVERY_MS = 120
+private const val MPM_CHECK_CENTS = 5.0
+private const val LAG_MARGIN_SAMPLES = 0.01
 private const val PCM_DIFFERENCE_POWER = 2.0 / (12.0 * 32768.0 * 32768.0)
 
 class YinPitchDetector : PitchDetector {
@@ -75,7 +77,8 @@ class YinPitchDetector : PitchDetector {
             pluckUntil = position + rate * RECOVERY_MS / 1000
             freshFrom = position
         }
-        previousDb = blockDb
+        // Near 30 Hz a single 10 ms trough can mimic a >10 dB attack on the next block.
+        previousDb = levelDb(offset - block.size)
         if (position < samples.size) return null
         val onset = attack
         attack = false
@@ -138,6 +141,15 @@ class YinPitchDetector : PitchDetector {
             return quiet(db)
         }
         if (position > pluckUntil && db <= -50.0 && hum.stationary) return Pitch(Signal.Settling, db)
+        // pluckUntil rolls forward during sustain. Anchor the initial check to the fresh window.
+        val initial = !continuing || position - freshFrom <= rate * RECOVERY_MS / 1000
+        if (initial || chosen.quality < 0.95 || db <= openDb + 3.0 ||
+            abs(1200 * log2(chosen.hz / trackedHz)) >= MPM_CHECK_CENTS - 1e-9
+        ) {
+            val band = if (chosen === treble || chosen.hz > low.maxHz) high else low
+            val other = band.mpmHz(chosen.hz, initial)
+            if (conflictsWithMpm(chosen.hz, other, end)) return Pitch(Signal.Ambiguous, db, attack = onset)
+        }
         trackedHz = chosen.hz
         trackUntil = position + rate * RECOVERY_MS / 1000
         if (position <= pluckUntil || db > -50.0) pluckUntil = trackUntil
@@ -166,23 +178,21 @@ class YinPitchDetector : PitchDetector {
         noiseDb += 0.025 * (level.coerceIn(-90.0, -42.0) - noiseDb)
     }
 
+    private fun conflictsWithMpm(hz: Double, other: Double, end: Int): Boolean {
+        if (other == 0.0 || abs(1200 * log2(hz / other)) <= MPM_CHECK_CENTS + 1e-9) return false
+        return harmonicChoice(minOf(hz, other), maxOf(hz, other), end) != hz
+    }
+
     private fun combine(bass: Estimate?, treble: Estimate?, end: Int): Estimate? {
         val best = when {
             bass == null -> treble ?: return null
             treble == null -> bass
             abs(bass.hz / treble.hz - 1) < 0.00289 ->
                 if (bass.quality >= treble.quality) bass else treble
-            else -> {
-                val ratio = treble.hz / bass.hz
-                val multiple = ratio.roundToInt()
-                if (multiple < 2 || abs(ratio / multiple - 1) > 0.02) return null
-                val shortError = residual(treble.hz, end)
-                val longError = residual(bass.hz, end)
-                when {
-                    shortError < 0.0001 || shortError <= longError * 1.25 -> treble
-                    longError < shortError * 0.45 -> bass
-                    else -> return null
-                }
+            else -> when (harmonicChoice(bass.hz, treble.hz, end)) {
+                treble.hz -> treble
+                bass.hz -> bass
+                else -> return null
             }
         }
         // A dominant harmonic can fool both bands. Require evidence in the original
@@ -202,6 +212,20 @@ class YinPitchDetector : PitchDetector {
         return best
     }
 
+    // Only the original waveform can resolve a disagreement by an integer multiple.
+    private fun harmonicChoice(lower: Double, higher: Double, end: Int): Double {
+        val ratio = higher / lower
+        val multiple = ratio.roundToInt()
+        if (multiple < 2 || abs(ratio / multiple - 1) > 0.02) return 0.0
+        val shortError = residual(higher, end)
+        val longError = residual(lower, end)
+        return when {
+            shortError < 0.0001 || shortError <= longError * 1.25 -> higher
+            longError < shortError * 0.45 -> lower
+            else -> 0.0
+        }
+    }
+
     // Relative energy left after subtracting one interpolated period.
     private fun residual(hz: Double, end: Int, length: Int = rate * 32 / 1000): Double {
         val lag = rate / hz
@@ -218,10 +242,10 @@ class YinPitchDetector : PitchDetector {
             power += x * x
             sum += x
         }
-        // Two rounded PCM16 samples contribute up to two quantization variances in expectation.
-        // A longer period fitting those rounding errors better is not evidence of a lower note.
-        if (error <= length * PCM_DIFFERENCE_POWER) return 0.0
-        return error / (2.0 * (power - sum * sum / length)).coerceAtLeast(1e-12)
+        // Discount PCM16 rounding noise continuously. A hard cutoff can make the longer
+        // period win by an octave when two quiet residuals straddle the noise floor.
+        val excess = (error - length * PCM_DIFFERENCE_POWER).coerceAtLeast(0.0)
+        return excess / (2.0 * (power - sum * sum / length)).coerceAtLeast(1e-12)
     }
 }
 
@@ -230,7 +254,7 @@ private data class Estimate(val hz: Double, val quality: Double)
 private class YinBand(
     private val rate: Double,
     private val minHz: Int,
-    private val maxHz: Int,
+    val maxHz: Int,
     private val window: Int,
 ) {
     private val start = floor(rate / maxHz).toInt().coerceAtLeast(2)
@@ -238,6 +262,22 @@ private class YinBand(
     val input = DoubleArray(window + limit + 1)
     private val difference = DoubleArray(limit + 2)
     private val normalized = DoubleArray(limit + 2)
+    private val mpm = Mpm(limit)
+
+    fun mpmHz(hz: Double, initial: Boolean): Double {
+        // Use the full attack to detect transients. Once tracking, align MPM with
+        // YIN so a tuning sweep or fading tail is measured at the same instant.
+        val size = if (initial) input.size else window + (rate / hz).roundToInt()
+        val period = mpm.period(input, window, difference, size)
+        if (period == 0.0) return 0.0
+        return frequency(period)
+    }
+
+    private fun frequency(period: Double): Double {
+        // Allow sub-sample interpolation error at the band edges, including 30 Hz.
+        if (period < rate / maxHz - LAG_MARGIN_SAMPLES || period > rate / minHz + LAG_MARGIN_SAMPLES) return 0.0
+        return (rate / period).coerceIn(minHz.toDouble(), maxHz.toDouble())
+    }
 
     fun estimate(): Estimate? {
         var cumulative = 0.0
@@ -314,8 +354,8 @@ private class YinBand(
         if (curvature <= 1e-16 || b > a || b > c) return null
         val shift = (a - c) / (2 * curvature)
         if (!shift.isFinite() || abs(shift) > 0.5) return null
-        val hz = rate / (k + shift)
-        if (hz < minHz || hz > maxHz) return null
+        val hz = frequency(k + shift)
+        if (hz == 0.0) return null
         return Estimate(hz, (1.0 - normalized[k]).coerceIn(0.0, 1.0))
     }
 }
