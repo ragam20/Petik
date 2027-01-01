@@ -53,7 +53,10 @@ fun TunerScreen(
 ) {
     val hasInput = state.microphone == MicrophoneAccess.Granted
     Column(Modifier.fillMaxSize().padding(horizontal = Space.edge)
-        .drawWithContent { trace("Petik.tunerDraw") { drawContent() } }, horizontalAlignment = Alignment.CenterHorizontally) {
+        .drawWithContent {
+            trace("Petik.tunerDraw") { drawContent() }
+            state.onReadingDrawn?.invoke()
+        }, horizontalAlignment = Alignment.CenterHorizontally) {
         Row(
             Modifier.widthIn(max = 880.dp).fillMaxWidth().heightIn(min = 60.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -261,5 +264,5 @@ internal class MeterStates : PreviewParameterProvider<SessionState> {
         measured.copy(indication = Indication.Lower, deviation = 100.0, measuredMidi = 41),
         measured.copy(indication = Indication.Lower, deviation = 21.0),
         measured.copy(indication = Indication.InTune, deviation = 0.0, hold = 1f, first = setOf(6)),
-    )
+    ).map { it.copy(needleCents = it.deviation) }
 }

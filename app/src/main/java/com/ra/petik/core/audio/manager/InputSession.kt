@@ -32,7 +32,7 @@ class InputSession @Inject constructor(private val audio: AudioCoordinator) {
     suspend fun listen(
         settings: PetikSettings,
         graph: ((ShortArray, Long) -> Unit)? = null,
-        onFrame: (Pitch?, Long) -> Unit,
+        onFrame: (Pitch?, Long, FrameTiming?) -> Unit,
     ) = coroutineScope {
         val timeout = settings.idleMinutes * 60_000L
         if (timeoutMs != timeout) remainingMs = timeout
@@ -40,14 +40,14 @@ class InputSession @Inject constructor(private val audio: AudioCoordinator) {
         deadlineMs = if (timeout == 0L) null else SystemClock.elapsedRealtime() + remainingMs
         var awaitingNote = true
         val input = launch {
-            audio.listen(settings.sensitivity.takeUnless { settings.sensitivityAuto }, graph) { pitch, time ->
+            audio.listen(settings.sensitivity.takeUnless { settings.sensitivityAuto }, graph) { pitch, time, timing ->
                 withContext(Dispatchers.Main.immediate) {
                     if (pitch == null || pitch.signal == Signal.Quiet || pitch.attack) awaitingNote = true
                     if (awaitingNote && pitch?.signal == Signal.Periodic) {
                         userActivity()
                         awaitingNote = false
                     }
-                    onFrame(pitch, time)
+                    onFrame(pitch, time, timing)
                 }
             }
         }

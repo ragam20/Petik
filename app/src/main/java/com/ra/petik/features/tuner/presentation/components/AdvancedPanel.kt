@@ -30,7 +30,8 @@ fun AdvancedPanel(state: TunerUiState) {
                 }
             }
         }
-        state.session.deviation?.let { Text(stringResource(R.string.meter_reading, it)) }
+        Text(state.session.needleCents?.let { stringResource(R.string.meter_reading, it) }
+            ?: stringResource(R.string.no_target))
         val values = state.graph
         if (values != null && graph != "off") {
             Text(stringResource(if (spectrum) R.string.spectrum else R.string.waveform),

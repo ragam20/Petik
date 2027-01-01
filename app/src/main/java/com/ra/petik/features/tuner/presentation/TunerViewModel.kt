@@ -3,6 +3,7 @@ package com.ra.petik.features.tuner.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.tracing.trace
+import com.ra.petik.BuildConfig
 import com.ra.petik.common.views.MicrophoneAccess
 import com.ra.petik.core.audio.manager.InputSession
 import com.ra.petik.core.datastore.PetikSettings
@@ -27,6 +28,7 @@ class TunerViewModel @Inject constructor(
     private val store: SettingsStore,
 ) : ViewModel() {
     private val state = MutableStateFlow(TunerUiState())
+    private val latency = if (BuildConfig.DEBUG) ReadingLatency() else null
     val ui = state.asStateFlow()
     private lateinit var session: TuningSession
     private var owner: AudioScreen? = null
@@ -165,13 +167,14 @@ class TunerViewModel @Inject constructor(
 
     private fun reconcile(tone: TunerUiEvent.Play? = null, lastNeedleCents: Double? = null) {
         val token = ++revision
+        latency?.reset()
         job?.cancel()
         service.suspendTimer()
         job = null
         session.interrupt(requirePluck = tone != null)
         state.value = state.value.copy(
             session = session.state, playing = tone?.string?.number, playbackFailed = false,
-            measuredHz = null, lastNeedleCents = lastNeedleCents, graph = null,
+            measuredHz = null, onReadingDrawn = null, lastNeedleCents = lastNeedleCents, graph = null,
         )
         val listen = owner == AudioScreen.Tuner && state.value.microphone == MicrophoneAccess.Granted &&
             state.value.paused == null && !state.value.showProgress && !session.state.complete
@@ -203,7 +206,7 @@ class TunerViewModel @Inject constructor(
                         graph?.let { renderer ->
                             trace("Petik.graph") { renderer.process(block, time) }?.let { points = it }
                         }
-                    }) { pitch, time ->
+                    }) { pitch, time, timing ->
                         if (revision != token) return@listen
                         val previous = session.state
                         val rechecking = previous.rechecking
@@ -211,12 +214,14 @@ class TunerViewModel @Inject constructor(
                             if (pitch == null) session.interrupt() else session.accept(pitch, time)
                         }
                         val result = session.state
+                        val onDraw = latency?.frame(pitch, timing, result)
                         val summary = result.complete || result.rechecking != rechecking
                         val passed = result.first != previous.first || result.second != previous.second
                         val options = state.value.settings
                         // Publish transitions immediately. Intermediate paints can be coalesced after scoring.
                         val transition = passed || pitch == null || pitch.attack || previous.target != result.target ||
-                            previous.indication != result.indication || previous.measuredMidi != result.measuredMidi
+                            previous.indication != result.indication || previous.measuredMidi != result.measuredMidi ||
+                            (previous.needleCents == null && result.needleCents != null)
                         if (!transition && time < nextDraw) return@listen
                         val fps = when (options.performance) {
                             "performance" -> 60
@@ -232,6 +237,7 @@ class TunerViewModel @Inject constructor(
                         } else result.needleCents ?: state.value.lastNeedleCents
                         state.value = state.value.copy(
                             session = result, measuredHz = if (result.measuredMidi != null) pitch?.hz else null,
+                            onReadingDrawn = onDraw,
                             lastNeedleCents = needle, graph = points,
                             showProgress = summary && !feedback,
                             paused = if (result.complete) PauseReason.Finished else null,
@@ -263,10 +269,12 @@ class TunerViewModel @Inject constructor(
                 if (revision != token) return@launch
                 service.suspendTimer()
                 session.interrupt()
+                latency?.finish()
                 state.value = if (tone != null) {
                     state.value.copy(playing = null, playbackFailed = true)
                 } else state.value.copy(
                     session = session.state, measuredHz = null, lastNeedleCents = null, graph = null,
+                    onReadingDrawn = null,
                     microphone = if (error is SecurityException) MicrophoneAccess.Request else MicrophoneAccess.Failed,
                 )
             }

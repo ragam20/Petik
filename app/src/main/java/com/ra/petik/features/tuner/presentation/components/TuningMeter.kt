@@ -111,8 +111,8 @@ fun TuningMeter(session: SessionState, paused: PauseReason?, showHint: Boolean, 
         Indication.Hold -> colors.primary
         Indication.Waiting -> colors.onSurfaceVariant
     }
-    val deviation = session.deviation
-    val target = meterPosition(session.needleCents ?: deviation ?: lastNeedleCents ?: 0.0)
+    val deviation = session.needleCents
+    val target = meterPosition(deviation ?: lastNeedleCents ?: 0.0)
     val mark = rememberNeedlePosition(target, deviation != null, deviation == null && lastNeedleCents == null)
     val needleColor = when {
         deviation == null -> colors.onSurfaceVariant.copy(alpha = 0.7f)
@@ -290,14 +290,14 @@ private fun AlternateMeter(meter: String, positionState: State<Float>, session: 
     val colors = MaterialTheme.colorScheme
     val settings = LocalSettings.current
     val tolerance = settings.toleranceCents
-    val deviation = session.deviation
+    val deviation = session.needleCents
     val ring = meter == "ring360"
     val needle = meter == "needle"
     val strobe = meter == "strobe"
     val motion = strobe && session.indication != Indication.Select && !settings.reduceMotion &&
         android.animation.ValueAnimator.areAnimatorsEnabled()
     var phase by remember { mutableFloatStateOf(0f) }
-    val running = motion && deviation != null && (session.needleCents ?: deviation) != 0.0
+    val running = motion && deviation != null && deviation != 0.0
     LaunchedEffect(running, settings.performance) {
         if (!running) return@LaunchedEffect
         var previous = withFrameNanos { it }

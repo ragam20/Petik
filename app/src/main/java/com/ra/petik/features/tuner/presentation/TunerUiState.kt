@@ -22,6 +22,7 @@ data class TunerUiState(
     val playing: Int? = null,
     val playbackFailed: Boolean = false,
     val measuredHz: Double? = null,
+    val onReadingDrawn: (() -> Unit)? = null,
     val lastNeedleCents: Double? = null,
     val graph: FloatArray? = null,
     val showProgress: Boolean = false,
