@@ -11,6 +11,7 @@ val finalRelease = providers.gradleProperty("petikFinal").orNull == "true"
 
 android {
     namespace = "com.ra.petik"
+    ndkVersion = "29.0.14206865"
     compileSdk {
         version = release(37)
     }
@@ -23,6 +24,18 @@ android {
         versionName = if (finalRelease) "1.0.0" else "0.9.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        externalNativeBuild {
+            cmake {
+                arguments("-DANDROID_STL=c++_shared")
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
     }
 
     buildTypes {
@@ -41,7 +54,9 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures {
+        buildConfig = true
         compose = true
+        prefab = true
     }
 }
 
@@ -50,6 +65,7 @@ room {
 }
 
 dependencies {
+    implementation(libs.oboe)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.appcompat)

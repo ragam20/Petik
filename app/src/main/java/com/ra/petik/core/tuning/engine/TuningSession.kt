@@ -7,7 +7,10 @@ import com.ra.petik.core.tuning.model.cents
 import kotlin.math.abs
 import kotlin.math.exp
 
-private const val NEEDLE_TIME_CONSTANT_NANOS = 40_000_000.0
+private const val NEEDLE_SETTLED_NANOS = 70_000_000.0
+private const val NEEDLE_MOVING_NANOS = 25_000_000.0
+private const val NEEDLE_MOVING_CENTS = 4.0
+private const val NEEDLE_INITIAL_SPREAD_CENTS = 5.0
 private const val AUTO_RANGE_CENTS = 100.0 + 1e-9
 
 enum class Selection { Auto, Manual }
@@ -42,7 +45,9 @@ class TuningSession(
     private var restoreString: Int? = null
     private val frequencies = targets.associate { it.number to it.frequency(a4Hz) }
     private var candidate: StringTarget? = null
-    private var olderDeviation: Double? = null
+    private val deviations = DoubleArray(5)
+    private val ordered = DoubleArray(deviations.size)
+    private var sampleCount = 0
     private var holdStart: Long? = null
     private var lastFrame: Long? = null
     private var waitForPluck = false
@@ -77,6 +82,7 @@ class TuningSession(
 
     fun interrupt(requirePluck: Boolean = false) {
         candidate = null
+        sampleCount = 0
         holdStart = null
         lastFrame = null
         waitForPluck = waitForPluck || requirePluck
@@ -117,6 +123,7 @@ class TuningSession(
         val measuredMidi = nearestMidi(hz, a4Hz, state.measuredMidi)
         val target = state.target ?: if (state.mode == Selection.Auto) identify(hz) else null
         if (target == null) {
+            sampleCount = 0
             holdStart = null
             state = state.copy(
                 indication = if (candidate == null) Indication.Select else Indication.Waiting,
@@ -157,21 +164,30 @@ class TuningSession(
         }
     }
 
-    // Smooth only the display, at the audio cadence. A gap seeds the needle from scratch.
-    private fun smoothNeedle(error: Double, intervalNanos: Long): Double {
-        val older = olderDeviation
-        val previous = state.deviation
-        olderDeviation = previous
-        val needle = state.needleCents ?: return error
-        val median = if (older != null && previous != null) {
-            error.coerceIn(minOf(older, previous), maxOf(older, previous))
-        } else error
-        val weight = 1.0 - exp(-intervalNanos / NEEDLE_TIME_CONSTANT_NANOS)
-        return needle + weight * (median - needle)
+    // Only the display uses this history. Scoring always sees the current, unfiltered error.
+    private fun smoothNeedle(error: Double, intervalNanos: Long): Double? {
+        if (sampleCount == deviations.size) {
+            deviations.copyInto(deviations, startIndex = 1)
+        } else sampleCount++
+        deviations[sampleCount - 1] = error
+        if (sampleCount < 3) return null
+
+        // Start after 20 ms, or wait one more block if the attack is still settling.
+        val size = if (sampleCount < deviations.size) 3 else deviations.size
+        deviations.copyInto(ordered, startIndex = sampleCount - size, endIndex = sampleCount)
+        ordered.sort(0, size)
+        if (sampleCount == 3 && ordered[2] - ordered[0] > NEEDLE_INITIAL_SPREAD_CENTS + 1e-9) return null
+
+        val median = ordered[size / 2]
+        val previous = state.needleCents ?: return median
+        val delta = median - previous
+        val tau = if (abs(delta) + 1e-9 >= NEEDLE_MOVING_CENTS) NEEDLE_MOVING_NANOS else NEEDLE_SETTLED_NANOS
+        return previous + (1.0 - exp(-intervalNanos / tau)) * delta
     }
 
     private fun uncertain(reason: Indication) {
         candidate = null
+        sampleCount = 0
         holdStart = null
         state = state.copy(indication = reason, measuredMidi = null, deviation = null, needleCents = null, hold = 0f)
     }
