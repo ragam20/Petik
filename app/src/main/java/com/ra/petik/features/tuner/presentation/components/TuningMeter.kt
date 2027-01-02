@@ -47,9 +47,29 @@ private fun meterPosition(cents: Double) = (cents / (50.0 + abs(cents))).toFloat
 
 private class NeedleSpring {
     private var velocity = 0f
+    private var previous = 0L
+    private var paused = false
+
+    fun pause(held: Boolean) {
+        paused = true
+        if (!held) velocity = 0f
+    }
+
+    fun frame(current: Float, target: Float, now: Long, savePower: Boolean): Float {
+        val normalFrame = 1_000_000_000L / 60
+        val elapsed = if (previous == 0L) normalFrame else now - previous
+        if (savePower && previous != 0L && !paused && elapsed < 2 * normalFrame - 1_000_000L) return current
+        previous = now
+        // A hold freezes position. Decay momentum during the pause instead of
+        // integrating the whole gap into the first frame after recovery.
+        val dt = if (paused || elapsed > 2 * normalFrame + 1_000_000L) minOf(elapsed, normalFrame) else elapsed
+        paused = false
+        if (elapsed > dt) velocity *= exp(-42f * (elapsed - dt) / 1_000_000_000f)
+        return step(current, target, dt)
+    }
 
     // Critically damped motion, with a quicker response for large changes.
-    fun step(current: Float, target: Float, elapsedNanos: Long): Float {
+    private fun step(current: Float, target: Float, elapsedNanos: Long): Float {
         val delta = target - current
         if (velocity * delta < 0f) velocity = 0f
         val dt = elapsedNanos / 1_000_000_000f
@@ -67,26 +87,24 @@ private class NeedleSpring {
 }
 
 @Composable
-private fun rememberNeedlePosition(target: Float, live: Boolean, reset: Boolean): State<Float> {
+private fun rememberNeedlePosition(target: Float, live: Boolean, held: Boolean, reset: Boolean): State<Float> {
     val settings = LocalSettings.current
     val latest = rememberUpdatedState(target)
     if (settings.reduceMotion || !android.animation.ValueAnimator.areAnimatorsEnabled()) return latest
     val position = remember { mutableFloatStateOf(target) }
-    val period = 1_000_000_000L / if (settings.performance == "battery-saver") 30 else 60
-    LaunchedEffect(live, reset, period) {
+    val spring = remember { NeedleSpring() }
+    val savePower = settings.performance == "battery-saver"
+    LaunchedEffect(live, held, reset, savePower) {
         if (reset) position.floatValue = 0f
-        if (!live) return@LaunchedEffect
-        val spring = NeedleSpring()
-        var previous = 0L
+        if (!live) {
+            spring.pause(held)
+            return@LaunchedEffect
+        }
         // Retarget the same frame loop. Leave the displayed position in place on signal loss.
         snapshotFlow { latest.value }.collect {
             while (position.floatValue != latest.value) {
                 withFrameNanos { now ->
-                    val elapsed = if (previous == 0L || now - previous > 2 * period) period else now - previous
-                    if (elapsed >= period - 1_000_000L) {
-                        position.floatValue = spring.step(position.floatValue, latest.value, elapsed)
-                        previous = now
-                    }
+                    position.floatValue = spring.frame(position.floatValue, latest.value, now, savePower)
                 }
             }
         }
@@ -111,11 +129,15 @@ fun TuningMeter(session: SessionState, paused: PauseReason?, showHint: Boolean, 
         Indication.Hold -> colors.primary
         Indication.Waiting -> colors.onSurfaceVariant
     }
-    val deviation = session.deviation
-    val target = meterPosition(session.needleCents ?: deviation ?: lastNeedleCents ?: 0.0)
-    val mark = rememberNeedlePosition(target, deviation != null, deviation == null && lastNeedleCents == null)
+    val deviation = session.needleCents
+    val target = meterPosition(deviation ?: lastNeedleCents ?: 0.0)
+    val mark = rememberNeedlePosition(
+        target, live = deviation != null && !session.needleHeld, held = session.needleHeld,
+        reset = deviation == null && lastNeedleCents == null,
+    )
     val needleColor = when {
         deviation == null -> colors.onSurfaceVariant.copy(alpha = 0.7f)
+        session.needleHeld -> colors.onSurface
         session.indication == Indication.Select -> colors.onSurfaceVariant
         else -> color
     }
@@ -290,14 +312,14 @@ private fun AlternateMeter(meter: String, positionState: State<Float>, session: 
     val colors = MaterialTheme.colorScheme
     val settings = LocalSettings.current
     val tolerance = settings.toleranceCents
-    val deviation = session.deviation
+    val deviation = session.needleCents
     val ring = meter == "ring360"
     val needle = meter == "needle"
     val strobe = meter == "strobe"
     val motion = strobe && session.indication != Indication.Select && !settings.reduceMotion &&
         android.animation.ValueAnimator.areAnimatorsEnabled()
     var phase by remember { mutableFloatStateOf(0f) }
-    val running = motion && deviation != null && (session.needleCents ?: deviation) != 0.0
+    val running = motion && !session.needleHeld && deviation != null && deviation != 0.0
     LaunchedEffect(running, settings.performance) {
         if (!running) return@LaunchedEffect
         var previous = withFrameNanos { it }

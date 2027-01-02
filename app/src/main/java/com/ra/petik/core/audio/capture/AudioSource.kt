@@ -8,6 +8,7 @@ import android.media.AudioManager
 import android.media.AudioRecord
 import android.media.AudioRecordingConfiguration
 import android.media.AudioRouting
+import android.media.AudioTimestamp
 import android.media.MediaRecorder.AudioSource as Source
 import android.os.Build
 import android.os.Handler
@@ -17,15 +18,21 @@ import java.io.Closeable
 import java.io.IOException
 
 interface AudioSource : Closeable {
+    val backend: String
     fun start(): Int
     fun read(buffer: ShortArray, offset: Int): Int
+    // Monotonic timestamp just past the last frame read, or zero when unavailable.
+    fun endNanos(): Long
     fun stop()
 }
 
 class RecorderLost : IOException()
 
 class Microphone(private val context: Context) : AudioSource {
+    override val backend = "AudioRecord"
     private var recorder: AudioRecord? = null
+    private val stamp = AudioTimestamp()
+    private var framesRead = 0L
     private var route: Int? = null
     @Volatile private var routeChanged = false
     @Volatile private var silenced = false
@@ -76,6 +83,7 @@ class Microphone(private val context: Context) : AudioSource {
                     route = input.routedDevice?.id
                     input.addOnRoutingChangedListener(routeListener, Handler(Looper.getMainLooper()))
                     recorder = input
+                    framesRead = 0L
                     return input.sampleRate
                 } catch (_: IllegalStateException) {
                     // Try the next source only after releasing this one.
@@ -97,7 +105,14 @@ class Microphone(private val context: Context) : AudioSource {
         val count = trace("Petik.read") { input.read(buffer, offset, buffer.size - offset, AudioRecord.READ_BLOCKING) }
         if (count == AudioRecord.ERROR_DEAD_OBJECT) throw RecorderLost()
         if (count < 0) throw IOException("Audio input error $count")
+        framesRead += count
         return count
+    }
+
+    override fun endNanos(): Long {
+        val input = checkNotNull(recorder)
+        if (input.getTimestamp(stamp, AudioTimestamp.TIMEBASE_MONOTONIC) != AudioRecord.SUCCESS) return 0L
+        return stamp.nanoTime + (framesRead - stamp.framePosition) * 1_000_000_000L / input.sampleRate
     }
 
     override fun stop() {

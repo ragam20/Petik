@@ -38,7 +38,7 @@ class NoteInputViewModel @Inject constructor(private val input: InputSession) : 
         input.userActivity()
         reader = viewModelScope.launch {
             try {
-                input.listen(settings) { pitch, time ->
+                input.listen(settings) { pitch, time, _ ->
                     if (token != revision || state.value.stable) return@listen
                     val note = pitch?.nearest(settings.a4Hz)
                     val stable = window?.stable(note, time, pitch?.attack == true) == true
