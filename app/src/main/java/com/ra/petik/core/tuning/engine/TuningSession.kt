@@ -11,6 +11,7 @@ private const val NEEDLE_SETTLED_NANOS = 70_000_000.0
 private const val NEEDLE_MOVING_NANOS = 25_000_000.0
 private const val NEEDLE_MOVING_CENTS = 4.0
 private const val NEEDLE_INITIAL_SPREAD_CENTS = 5.0
+private const val NEEDLE_GRACE_NANOS = 120_000_000L
 private const val AUTO_RANGE_CENTS = 100.0 + 1e-9
 
 enum class Selection { Auto, Manual }
@@ -28,6 +29,7 @@ data class SessionState(
     val needleCents: Double? = null,
     val measuredMidi: Int? = null,
 ) {
+    val needleHeld get() = needleCents != null && deviation == null
     val rechecking get() = first.size == 6
     val complete get() = second.size == 6
     val passed get() = if (rechecking) second else first
@@ -48,6 +50,8 @@ class TuningSession(
     private val deviations = DoubleArray(5)
     private val ordered = DoubleArray(deviations.size)
     private var sampleCount = 0
+    private var needleTarget: StringTarget? = null
+    private var lastNeedleTime = 0L
     private var holdStart: Long? = null
     private var lastFrame: Long? = null
     private var waitForPluck = false
@@ -83,6 +87,7 @@ class TuningSession(
     fun interrupt(requirePluck: Boolean = false) {
         candidate = null
         sampleCount = 0
+        needleTarget = null
         holdStart = null
         lastFrame = null
         waitForPluck = waitForPluck || requirePluck
@@ -105,17 +110,17 @@ class TuningSession(
         if (state.complete) return
         val interval = lastFrame?.let { endNanos - it } ?: 0L
         val gap = lastFrame != null && interval !in 1L..20_000_000L
-        if (gap || pitch.attack || pitch.signal == Signal.Quiet) interrupt()
+        if (gap || pitch.attack) interrupt()
         lastFrame = endNanos
+        // Invalid frames never extend the display grace period or count toward tuning.
+        if (state.needleCents != null && endNanos - lastNeedleTime > NEEDLE_GRACE_NANOS) {
+            sampleCount = 0
+            state = state.copy(needleCents = null)
+        }
         if (pitch.attack || pitch.signal == Signal.Quiet) waitForPluck = false
         val hz = pitch.hz
         if (pitch.signal != Signal.Periodic || hz == null || !hz.isFinite() || hz <= 0.0) {
-            uncertain(when (pitch.signal) {
-                Signal.Quiet, Signal.Settling -> Indication.Waiting
-                Signal.Noisy -> Indication.Noisy
-                Signal.Clipped -> Indication.Clipped
-                else -> Indication.Unstable
-            })
+            uncertain(pitch.signal)
             return
         }
         if (waitForPluck) return
@@ -123,16 +128,20 @@ class TuningSession(
         val measuredMidi = nearestMidi(hz, a4Hz, state.measuredMidi)
         val target = state.target ?: if (state.mode == Selection.Auto) identify(hz) else null
         if (target == null) {
-            sampleCount = 0
+            // Auto needs two readings to lock again after a quiet block.
+            val retained = state.needleCents.takeIf { candidate != null && candidate == needleTarget }
+            if (retained == null) sampleCount = 0
             holdStart = null
             state = state.copy(
                 indication = if (candidate == null) Indication.Select else Indication.Waiting,
-                measuredMidi = measuredMidi, deviation = null, needleCents = null, hold = 0f,
+                measuredMidi = measuredMidi, deviation = null, needleCents = retained, hold = 0f,
             )
             return
         }
         val error = cents(hz, frequencies.getValue(target.number))
         val needle = smoothNeedle(error, interval)
+        needleTarget = target
+        lastNeedleTime = endNanos
         // The epsilon covers double precision noise at the exact ±3 cent boundary.
         if (abs(error) > toleranceCents + 1e-9) {
             holdStart = null
@@ -181,15 +190,25 @@ class TuningSession(
         val median = ordered[size / 2]
         val previous = state.needleCents ?: return median
         val delta = median - previous
-        val tau = if (abs(delta) + 1e-9 >= NEEDLE_MOVING_CENTS) NEEDLE_MOVING_NANOS else NEEDLE_SETTLED_NANOS
+        val ratio = delta / NEEDLE_MOVING_CENTS
+        val tau = NEEDLE_MOVING_NANOS + (NEEDLE_SETTLED_NANOS - NEEDLE_MOVING_NANOS) / (1 + ratio * ratio)
         return previous + (1.0 - exp(-intervalNanos / tau)) * delta
     }
 
-    private fun uncertain(reason: Indication) {
+    private fun uncertain(signal: Signal) {
         candidate = null
-        sampleCount = 0
+        if (state.needleCents == null) sampleCount = 0
         holdStart = null
-        state = state.copy(indication = reason, measuredMidi = null, deviation = null, needleCents = null, hold = 0f)
+        val reason = when (signal) {
+            Signal.Quiet, Signal.Settling -> Indication.Waiting
+            Signal.Noisy -> Indication.Noisy
+            Signal.Clipped -> Indication.Clipped
+            else -> Indication.Unstable
+        }
+        state = state.copy(
+            target = state.target.takeUnless { signal == Signal.Quiet && state.mode == Selection.Auto },
+            indication = reason, measuredMidi = null, deviation = null, hold = 0f,
+        )
     }
 
     private fun identify(hz: Double): StringTarget? {
