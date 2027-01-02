@@ -162,7 +162,9 @@ class TunerViewModel @Inject constructor(
             }
             TunerUiEvent.Stop -> Unit
         }
-        reconcile()
+        val switching = event is TunerUiEvent.Select || event == TunerUiEvent.Auto ||
+            event == TunerUiEvent.Manual || event == TunerUiEvent.ExitGuide
+        reconcile(lastNeedleCents = state.value.lastNeedleCents.takeIf { switching })
     }
 
     private fun reconcile(tone: TunerUiEvent.Play? = null, lastNeedleCents: Double? = null) {
@@ -221,6 +223,7 @@ class TunerViewModel @Inject constructor(
                         // Publish transitions immediately. Intermediate paints can be coalesced after scoring.
                         val transition = passed || pitch == null || pitch.attack || previous.target != result.target ||
                             previous.indication != result.indication || previous.measuredMidi != result.measuredMidi ||
+                            previous.needleHeld != result.needleHeld ||
                             (previous.needleCents == null && result.needleCents != null)
                         if (!transition && time < nextDraw) return@listen
                         val fps = when (options.performance) {
@@ -231,12 +234,13 @@ class TunerViewModel @Inject constructor(
                         val period = 1_000_000_000L / fps
                         nextDraw = if (transition || time - nextDraw > period) time + period else nextDraw + period
                         val feedback = passed && (options.vibration || options.sound)
-                        // Auto can lose its target during silence. Keep only the last displayed position.
-                        val needle = if (summary || (passed && result.guided)) {
-                            null
-                        } else result.needleCents ?: state.value.lastNeedleCents
+                        // The last analyzed sample may have been skipped by the UI throttle.
+                        val displayed = if (result.needleHeld) {
+                            result.copy(needleCents = state.value.lastNeedleCents)
+                        } else result
+                        val needle = if (summary) null else displayed.needleCents ?: state.value.lastNeedleCents
                         state.value = state.value.copy(
-                            session = result, measuredHz = if (result.measuredMidi != null) pitch?.hz else null,
+                            session = displayed, measuredHz = if (result.measuredMidi != null) pitch?.hz else null,
                             onReadingDrawn = onDraw,
                             lastNeedleCents = needle, graph = points,
                             showProgress = summary && !feedback,
